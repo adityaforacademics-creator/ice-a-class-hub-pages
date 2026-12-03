@@ -1,4 +1,6 @@
-import { COURSES, DAYS, SLOTS, dayIndex, todayIST, ENGLISH_LAB_TIME } from "./shared.mjs";
+import { COURSES, DAYS, daySlots, dayIndex, todayIST } from "./shared.mjs";
+
+const backend = new URL(document.querySelector("#cr-nav").href).origin;
 
 const sections = {
   overview: ["Overview"],
@@ -31,9 +33,9 @@ function linkTo(page, subject) {
   return "?" + escape(query.toString());
 }
 
-function pdfUrl(path) {
-  if (typeof path !== "string" || !/^files\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.pdf$/i.test(path)) return "";
-  return "./" + path;
+function pdfUrl(item) {
+  if (item.filename && /^[a-f0-9-]{36}$/.test(item.id)) return backend + "/api/pdf/" + item.id;
+  return "";
 }
 
 function submissionUrl(value) {
@@ -51,7 +53,7 @@ function validItem(item) {
     item.kind === "notice" && Number.isFinite(Date.parse(item.created)) ||
     Object.hasOwn(names, item.subject) && (
       item.kind === "assignment" && Number.isFinite(deadline(item)) ||
-      ["note", "paper"].includes(item.kind) && pdfUrl(item.pdf) && Number.isFinite(Date.parse(item.created))
+      ["note", "paper"].includes(item.kind) && pdfUrl(item) && Number.isFinite(Date.parse(item.created))
     )
   );
 }
@@ -59,13 +61,13 @@ function validItem(item) {
 function card(item) {
   const title = names[item.subject] || "Class notice";
   const when = item.kind === "assignment" ? "Due " + pretty(deadline(item), dueOptions) + " IST" : pretty(item.created, dateOptions);
-  const pdf = pdfUrl(item.pdf);
+  const pdf = pdfUrl(item);
   const submission = item.kind === "assignment" ? submissionUrl(item.submission) : "";
   return `<article class="hub-item">
     <header><div class="hub-meta">${escape(title)} <span>·</span> ${escape(when)}</div><h3>${escape(item.title)}</h3></header>
     ${item.instructions ? `<p class="item-text">${escape(item.instructions)}</p>` : ""}
     <div class="item-actions">
-      ${pdf ? `<a href="${pdf}" target="_blank" rel="noopener">View PDF</a><a href="${pdf}" download>Download PDF</a>` : ""}
+      ${pdf ? `<a href="${pdf}" target="_blank" rel="noopener">View PDF</a><a href="${pdf}?download" download>Download PDF</a>` : ""}
       ${submission ? `<a href="${submission}" target="_blank" rel="noopener noreferrer">Submission link</a>` : ""}
     </div>
   </article>`;
@@ -75,11 +77,7 @@ const blank = message => `<p class="hub-empty">${message}</p>`;
 const cards = (items, empty) => items.length ? items.map(card).join("") : blank(empty);
 
 function schedule(timetable, day) {
-  const slots = timetable[day] || {};
-  return SLOTS.filter(slot => Object.hasOwn(names, slots[slot.id])).map(slot => ({
-    name: names[slots[slot.id]],
-    time: slots[slot.id] === "english-lab" ? ENGLISH_LAB_TIME : slot.time
-  }));
+  return daySlots(timetable[day]).map(slot => ({name:names[slot.subject],time:slot.time}));
 }
 
 function overview(timetable, current, notices) {
@@ -106,6 +104,7 @@ function overview(timetable, current, notices) {
   <section class="library-strip"><h2>Course library</h2><div>
     <a href="${linkTo("notes")}"><strong>Notes</strong></a>
     <a href="${linkTo("papers")}"><strong>Question papers</strong></a>
+    <a href="${backend}/attendance"><strong>My attendance</strong></a>
   </div></section>`;
 }
 
@@ -159,9 +158,9 @@ function render({ items, timetable }) {
 
 document.querySelector(`[data-section="${section}"]`).setAttribute("aria-current", "page");
 try {
-  const response = await fetch(new URL("./class-data.json", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(backend + "/api/hub", { cache: "no-store", credentials: "omit" });
   if (!response.ok) throw new Error("Class data unavailable");
   render(await response.json());
 } catch {
-  root.innerHTML = '<p class="hub-empty" role="alert">Class updates could not load. Refresh the page to try again.</p>';
+  root.innerHTML = `<p class="hub-empty" role="alert">Class updates could not load. <a href="${backend}/${section === "overview" ? "" : section}">Open the live class hub</a></p>`;
 }
