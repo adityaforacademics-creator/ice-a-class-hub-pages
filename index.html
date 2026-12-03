@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1d1b">
+  <meta name="description" content="Assignments, course files, notices and the timetable for ICE Section A at NIT Trichy.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>ICE-A Class Hub · NIT Trichy</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./hub.css">
+  <script type="module" src="./pages.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="header-inner wrap">
+      <a class="brand" href="./">
+        <b class="brand-monogram" aria-hidden="true">A</b>
+        <span><strong>ICE-A Class Hub</strong><small>NIT Trichy</small></span>
+      </a>
+      <button type="button" class="theme-toggle icon-button" id="theme-toggle" aria-label="Dark mode" aria-pressed="true">
+        <span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+  <div class="section-strip">
+    <nav class="wrap hub-nav" aria-label="Hub sections">
+      <a href="./" data-section="overview">Overview</a>
+      <a href="?section=assignments" data-section="assignments">Assignments</a>
+      <a href="?section=notes" data-section="notes">Notes</a>
+      <a href="?section=papers" data-section="papers">Question papers</a>
+      <a href="?section=notices" data-section="notices">Notices</a>
+      <a href="?section=timetable" data-section="timetable">Timetable</a>
+    </nav>
+  </div>
+  <main id="main" class="wrap">
+    <p id="loading" role="status">Loading class updates…</p>
+    <noscript><p>Enable JavaScript to browse the class hub.</p></noscript>
+  </main>
+  <footer class="wrap footer">
+    <div>Instrumentation and Control Engineering</div>
+    <span>Section A <span class="footer-dot">·</span> Batch 2026–2030</span>
+  </footer>
+</body>
+</html>

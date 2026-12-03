@@ -1,0 +1,11 @@
+{
+  "timetable": [{}, {}, {}, {}, {}],
+  "items": [
+    {
+      "kind": "notice",
+      "title": "Hey! Greetings to all...",
+      "instructions": "The class hub will be used from second semester.",
+      "created": "2026-12-02T18:11:55.825Z"
+    }
+  ]
+}

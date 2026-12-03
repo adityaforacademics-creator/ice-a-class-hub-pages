@@ -1,0 +1,167 @@
+import { COURSES, DAYS, SLOTS, dayIndex, todayIST, ENGLISH_LAB_TIME } from "./shared.mjs";
+
+const sections = {
+  overview: ["Overview"],
+  assignments: ["Assignments", "assignment"],
+  notes: ["Notes", "note"],
+  papers: ["Question papers", "paper"],
+  notices: ["Notice board", "notice"],
+  timetable: ["Weekly timetable"]
+};
+const names = Object.fromEntries(COURSES.map(course => [course.id, course.name]));
+const params = new URLSearchParams(location.search);
+const requested = params.get("section");
+const section = Object.hasOwn(sections, requested) ? requested : "overview";
+const root = document.querySelector("#main");
+const pretty = (stamp, options) => new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata", ...options
+}).format(new Date(stamp));
+const dateOptions = { day: "numeric", month: "short", year: "numeric" };
+const deadline = item => Date.parse(item.due + ":00+05:30");
+const dueOptions = { ...dateOptions, hour: "numeric", minute: "2-digit" };
+
+function escape(value) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, char => entities[char]);
+}
+
+function linkTo(page, subject) {
+  const query = new URLSearchParams({ section: page });
+  if (subject) query.set("subject", subject);
+  return "?" + escape(query.toString());
+}
+
+function pdfUrl(path) {
+  if (typeof path !== "string" || !/^files\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.pdf$/i.test(path)) return "";
+  return "./" + path;
+}
+
+function submissionUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password) return escape(url.href);
+  } catch {
+    // This assignment may use offline submission.
+  }
+  return "";
+}
+
+function validItem(item) {
+  return item && typeof item.title === "string" && (
+    item.kind === "notice" && Number.isFinite(Date.parse(item.created)) ||
+    Object.hasOwn(names, item.subject) && (
+      item.kind === "assignment" && Number.isFinite(deadline(item)) ||
+      ["note", "paper"].includes(item.kind) && pdfUrl(item.pdf) && Number.isFinite(Date.parse(item.created))
+    )
+  );
+}
+
+function card(item) {
+  const title = names[item.subject] || "Class notice";
+  const when = item.kind === "assignment" ? "Due " + pretty(deadline(item), dueOptions) + " IST" : pretty(item.created, dateOptions);
+  const pdf = pdfUrl(item.pdf);
+  const submission = item.kind === "assignment" ? submissionUrl(item.submission) : "";
+  return `<article class="hub-item">
+    <header><div class="hub-meta">${escape(title)} <span>·</span> ${escape(when)}</div><h3>${escape(item.title)}</h3></header>
+    ${item.instructions ? `<p class="item-text">${escape(item.instructions)}</p>` : ""}
+    <div class="item-actions">
+      ${pdf ? `<a href="${pdf}" target="_blank" rel="noopener">View PDF</a><a href="${pdf}" download>Download PDF</a>` : ""}
+      ${submission ? `<a href="${submission}" target="_blank" rel="noopener noreferrer">Submission link</a>` : ""}
+    </div>
+  </article>`;
+}
+
+const blank = message => `<p class="hub-empty">${message}</p>`;
+const cards = (items, empty) => items.length ? items.map(card).join("") : blank(empty);
+
+function schedule(timetable, day) {
+  const slots = timetable[day] || {};
+  return SLOTS.filter(slot => Object.hasOwn(names, slots[slot.id])).map(slot => ({
+    name: names[slots[slot.id]],
+    time: slots[slot.id] === "english-lab" ? ENGLISH_LAB_TIME : slot.time
+  }));
+}
+
+function overview(timetable, current, notices) {
+  const day = dayIndex(todayIST());
+  const today = schedule(timetable, day);
+  const date = pretty(Date.now(), { weekday: "long", day: "numeric", month: "long" });
+  return `<section class="hub-hero">
+    <div class="hero-type"><p class="register-term">NIT Trichy &nbsp; / &nbsp; Semester 2</p>
+      <h1>ICE-A <em>Class Hub</em></h1><p>Instrumentation and Control Engineering<br>Class of 2026–2030</p></div>
+    <div class="today-panel">
+      <div class="signal" aria-hidden="true"><i></i></div>
+      <div class="hub-meta">${escape(date)}</div><h2>Today's classes</h2>
+      ${today.length ? `<ul class="today-list">${today.map(({ name, time }) => `<li>${name}<small>${time}</small></li>`).join("")}</ul>` :
+        `<p>${day < 0 || day > 4 ? "Weekend · no classes scheduled." : "No classes posted for today."}</p>`}
+      <a href="${linkTo("timetable")}">View timetable</a>
+    </div>
+  </section>
+  <div class="hub-columns">
+    <section class="hub-board"><div class="board-heading"><h2>Upcoming assignments</h2><a href="${linkTo("assignments")}">View all</a></div>
+      ${cards(current.slice(0, 3), "No upcoming assignments.")}</section>
+    <section class="hub-board"><div class="board-heading"><h2>Notice board</h2><a href="${linkTo("notices")}">View all</a></div>
+      ${cards(notices.slice(0, 3), "No notices posted yet.")}</section>
+  </div>
+  <section class="library-strip"><h2>Course library</h2><div>
+    <a href="${linkTo("notes")}"><strong>Notes</strong></a>
+    <a href="${linkTo("papers")}"><strong>Question papers</strong></a>
+  </div></section>`;
+}
+
+function folders(items) {
+  const selected = params.get("subject");
+  if (Object.hasOwn(names, selected)) {
+    const matches = items.filter(item => item.subject === selected);
+    return `<a class="hub-back" href="${linkTo(section)}">All subject folders</a>
+      <div class="board-heading"><h2>${names[selected]}</h2></div>${cards(matches, "This folder is empty.")}`;
+  }
+  return `<div class="folder-grid">${COURSES.map(course => {
+    const count = items.filter(item => item.subject === course.id).length;
+    return `<a class="folder-card" href="${linkTo(section, course.id)}">
+      <span><small>${course.type}</small><strong>${course.name}</strong></span>
+      <span class="file-count">${count} PDF${count === 1 ? "" : "s"}</span>
+    </a>`;
+  }).join("")}</div>`;
+}
+
+function week(timetable) {
+  return `<div class="week-grid">${DAYS.map((day, index) => {
+    const slots = schedule(timetable, index);
+    const rows = slots.map(({ name, time }) => `<div class="time-row"><small>${time}</small><strong>${name}</strong></div>`);
+    return `<section><h2>${day}</h2>${rows.join("") || blank("No classes posted.")}</section>`;
+  }).join("")}</div><p class="help">All times are IST. Saturday and Sunday are off.</p>`;
+}
+
+function render({ items, timetable }) {
+  const all = items.filter(validItem).sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
+  const assignments = all.filter(item => item.kind === "assignment").sort((a, b) => deadline(a) - deadline(b));
+  const now = Date.now();
+  const current = assignments.filter(item => deadline(item) >= now);
+  const previous = assignments.filter(item => deadline(item) < now).reverse();
+  const notices = all.filter(item => item.kind === "notice");
+  if (section === "overview") {
+    root.innerHTML = overview(timetable, current, notices);
+    return;
+  }
+  const [title, kind] = sections[section];
+  const views = {
+    assignments: () => `<section class="hub-group"><h2>Current assignments</h2>${cards(current, "No upcoming assignments.")}</section>
+      <section class="hub-group"><h2>Previous assignments</h2>${cards(previous, "Assignments appear here after their deadline.")}</section>`,
+    notices: () => cards(notices, "No notices posted yet."),
+    notes: () => folders(all.filter(item => item.kind === kind)),
+    papers: () => folders(all.filter(item => item.kind === kind)),
+    timetable: () => week(timetable)
+  };
+  document.title = title + " · ICE-A Class Hub";
+  root.innerHTML = `<div class="hub-title"><div><p class="register-term">ICE-A &nbsp; / &nbsp; Semester 2</p><h1>${title}</h1></div></div>${views[section]()}`;
+}
+
+document.querySelector(`[data-section="${section}"]`).setAttribute("aria-current", "page");
+try {
+  const response = await fetch(new URL("./class-data.json", import.meta.url), { cache: "no-cache" });
+  if (!response.ok) throw new Error("Class data unavailable");
+  render(await response.json());
+} catch {
+  root.innerHTML = '<p class="hub-empty" role="alert">Class updates could not load. Refresh the page to try again.</p>';
+}
