@@ -50,6 +50,22 @@ export function coursesForSlot(slot) {
   return COURSES.filter(({ id, type }) => type === "Lecture" || (slot === "s3" && id === "english-lab"));
 }
 
+// A typed-in subject is stored as "custom:<name>" and is only allowed in custom slots.
+export const CUSTOM_PREFIX = "custom:";
+export const CUSTOM_NAME_MAX = 60;
+
+export function customName(subject) {
+  if (typeof subject !== "string" || !subject.startsWith(CUSTOM_PREFIX)) return "";
+  const name = subject.slice(CUSTOM_PREFIX.length);
+  const clean = name.replace(/[\p{C}\s]+/gu, " ").trim();
+  return name && name === clean && name.length <= CUSTOM_NAME_MAX &&
+    !COURSES.some(course => course.name.toLowerCase() === name.toLowerCase()) ? name : "";
+}
+
+export function subjectName(subject) {
+  return COURSES.find(course => course.id === subject)?.name ?? customName(subject);
+}
+
 export const CUSTOM_ID = /^x-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const CLOCK = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
