@@ -1,4 +1,4 @@
-import { COURSES, DAYS, daySlots, dayIndex, todayIST } from "./shared.mjs";
+import { subjectName, COURSES, DAYS, daySlots, dayIndex, todayIST } from "./shared.mjs?v=custom-subject";
 
 const backend = new URL(document.querySelector("#cr-nav").href).origin;
 
@@ -77,7 +77,7 @@ const blank = message => `<p class="hub-empty">${message}</p>`;
 const cards = (items, empty) => items.length ? items.map(card).join("") : blank(empty);
 
 function schedule(timetable, day) {
-  return daySlots(timetable[day]).map(slot => ({name:names[slot.subject],time:slot.time}));
+  return daySlots(timetable[day]).map(slot => ({name:escape(subjectName(slot.subject)),time:slot.time}));
 }
 
 function overview(timetable, current, notices) {
