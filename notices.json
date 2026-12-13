@@ -1,0 +1,42 @@
+[
+  {
+    "id": "repo-fee-january-2027",
+    "kind": "notice",
+    "title": "Institute fee payment: January 2027 session (1st year)",
+    "instructions": "For 1st year B.Tech / B.Arch / B.Sc.B.Ed. Pay the January 2027 institute fee through the Samarth portal.\n\n10 Dec 2026 – 15 Jan 2027: no fine\n16–31 Jan 2027: ₹500 fine\n1–15 Feb 2027: ₹1,000 fine\nFrom 16 Feb 2027: ₹2,000 for every 30 days of delay\n\n• Course registration is allowed only after the fee is paid.\n• MIS will be blocked for anyone who has not paid before the last date.\n• Part payments are not allowed.\n• Fee remission (B.Tech / B.Arch): submit your income certificate and check the amount on Samarth BEFORE paying. It is not reimbursed if submitted after full payment.\n• Loan or scholarship students: pay on time by NEFT/SBI challan, or pay first and give the receipt to your bank.\n• DASA/SII students: pay in INR through Samarth.\n\nPayment problems: fees@nitt.edu\nRef: NITT/AO/FEES/2026/073, dated 07/12/2026",
+    "created": "2026-12-13T15:36:00+05:30",
+    "files": [
+      {
+        "path": "files/notices/first-year-fee-circular-january-2027.pdf",
+        "name": "Fee circular"
+      }
+    ],
+    "links": [
+      {
+        "label": "Pay on Samarth",
+        "url": "https://nitt.samarth.edu.in"
+      },
+      {
+        "label": "Income certificate form",
+        "url": "https://forms.gle/jDDMQSduFMhqwEaL8"
+      },
+      {
+        "label": "Fee details",
+        "url": "https://www.nitt.edu/home/academics/fees_section/"
+      }
+    ]
+  },
+  {
+    "id": "repo-calendar-january-2027",
+    "kind": "notice",
+    "title": "Academic calendar: January 2027 session",
+    "instructions": "For B.Tech semesters II, IV, VI, VIII and B.Arch II, IV, VI, X.\n\nJANUARY\n4: Institute reopens\n5–14: Late course registration (deregistration till 22)\n6–7: Revaluation registration (July 2026 session)\n12–13: Supplementary exam registration\n21–29: Supplementary exams\nHolidays: 15 Pongal, 26 Republic Day\n\nFEBRUARY\n15–17: 1st assessment\n19–21: Pragyan\n\nMARCH\n12–14: NITTFEST\n31 Mar – 2 Apr: 2nd assessment\nHolidays: 10 Id-ul-Fitr, 23 Holi, 26 Good Friday\n\nAPRIL\n14–16: Compensation assessment\n19: Mahavir Jayanti (holiday)\n21: Classes end; final attendance submitted in MIS\n22: Prevented list displayed\n23–25: Student feedback and hall ticket download\n26–28: Final assessment (laboratory)\n29 Apr – 11 May: Final assessment (theory)\n\nMAY\n4–6: Final assessment (project work)\nHolidays: 17 Bakrid, 20 Buddha Purnima\n\nJULY\n7: Institute reopens for the July 2027 session\n\nThe full calendar (CCMs, project reviews and more) is in the PDF.",
+    "created": "2026-12-13T15:35:00+05:30",
+    "files": [
+      {
+        "path": "files/notices/academic-calendar-january-2027.pdf",
+        "name": "Academic calendar"
+      }
+    ]
+  }
+]

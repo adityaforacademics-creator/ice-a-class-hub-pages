@@ -72,6 +72,27 @@ function noticeFiles(item) {
   }).join("");
 }
 
+// Notices kept in this repository (notices.json), with their PDFs under files/.
+function repoAttachments(item) {
+  const files = (item.files ?? []).filter(file => /^files\/[a-z0-9\/-]+\.pdf$/.test(file.path)).map(file =>
+    `<div class="item-actions"><a href="./${file.path}" target="_blank" rel="noopener">View PDF · ${escape(file.name)}</a>
+      <a href="./${file.path}" download aria-label="Download ${escape(file.name)}">Download</a></div>`);
+  const links = (item.links ?? []).map(link => {
+    const url = submissionUrl(link.url);
+    return url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>` : "";
+  }).join("");
+  return files.join("") + (links ? `<div class="item-actions">${links}</div>` : "");
+}
+
+async function repoNotices() {
+  try {
+    const response = await fetch("./notices.json", { cache: "no-store" });
+    return response.ok ? (await response.json()).filter(item => item.kind === "notice" && validItem(item)) : [];
+  } catch {
+    return [];
+  }
+}
+
 function card(item) {
   const title = names[item.subject] || "Class notice";
   const when = item.kind === "assignment" ? "Due " + pretty(deadline(item), dueOptions) + " IST" : pretty(item.created, dateOptions);
@@ -81,6 +102,7 @@ function card(item) {
     <header><div class="hub-meta">${escape(title)} <span>·</span> ${escape(when)}</div><h3>${escape(item.title)}</h3></header>
     ${item.instructions ? `<p class="item-text">${escape(item.instructions)}</p>` : ""}
     ${noticeFiles(item)}
+    ${repoAttachments(item)}
     <div class="item-actions">
       ${pdf ? `<a href="${pdf}" target="_blank" rel="noopener">View PDF</a><a href="${pdf}?download" download>Download PDF</a>` : ""}
       ${submission ? `<a href="${submission}" target="_blank" rel="noopener noreferrer">Submission link</a>` : ""}
@@ -172,10 +194,15 @@ function render({ items, timetable }) {
 }
 
 document.querySelector(`[data-section="${section}"]`).setAttribute("aria-current", "page");
+const stored = repoNotices();
 try {
   const response = await fetch(backend + "/api/hub", { cache: "no-store", credentials: "omit" });
   if (!response.ok) throw new Error("Class data unavailable");
-  render(await response.json());
+  const data = await response.json();
+  render({ ...data, items: [...data.items, ...await stored] });
 } catch {
-  root.innerHTML = `<p class="hub-empty" role="alert">Class updates could not load. <a href="${backend}/${section === "overview" ? "" : section}">Open the live class hub</a></p>`;
+  // Notices stored in this repository stay readable when the class feed is down.
+  const notices = ["overview", "notices"].includes(section) ? await stored : [];
+  root.innerHTML = `<p class="hub-empty" role="alert">Class updates could not load. <a href="${backend}/${section === "overview" ? "" : section}">Open the live class hub</a></p>` +
+    notices.sort((a, b) => Date.parse(b.created) - Date.parse(a.created)).map(card).join("");
 }
