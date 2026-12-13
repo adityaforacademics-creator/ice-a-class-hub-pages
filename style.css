@@ -164,7 +164,7 @@ main:has(.student-layout) { padding-top: clamp(4.8rem, 12.7vh, 8.95rem); }
 .activity { border-top: 1px solid var(--line); }
 .activity-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .empty { padding-block: 12px; color: var(--muted); }
-.footer { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 24px; border-top: 1px solid var(--line); padding-block: 14px 20px; color: var(--muted); font-size: .875rem; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; border-top: 1px solid var(--line); padding-block: 14px 20px; color: var(--muted); font-size: .875rem; }
 .admin-heading { margin-bottom: 20px; }
 .admin-heading h1 { font: 600 clamp(3rem, 6vw, 5rem)/.93 var(--display); }
 .admin-heading p { margin-top: 8px; color: var(--muted); }
@@ -256,3 +256,5 @@ select { appearance: none; padding-right: 28px; background: var(--paper) url("./
 .setup-link-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
 .setup-link-row .input { flex: 1 1 150px; min-width: 0; font-size: .82rem; }
 .setup-link-row .button { padding-inline: 9px; }
+
+.footer-credit { flex: 0 0 100%; text-align: center; font-size: .8rem; color: var(--muted); }
