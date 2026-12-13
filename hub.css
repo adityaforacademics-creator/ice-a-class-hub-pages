@@ -60,3 +60,5 @@
   .hub-nav a {font-size:.88rem; padding:.4rem 0;}
   .library-strip>div {grid-template-columns:1fr;}
 }
+
+.summary summary { cursor:pointer; font-weight:600; color:var(--accent); margin-top:.35rem; }

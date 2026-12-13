@@ -3,7 +3,7 @@
     "id": "repo-fee-january-2027",
     "kind": "notice",
     "title": "Institute fee payment: January 2027 session (1st year)",
-    "instructions": "For 1st year B.Tech / B.Arch / B.Sc.B.Ed. Pay the January 2027 institute fee through the Samarth portal.\n\n10 Dec 2026 – 15 Jan 2027: no fine\n16–31 Jan 2027: ₹500 fine\n1–15 Feb 2027: ₹1,000 fine\nFrom 16 Feb 2027: ₹2,000 for every 30 days of delay\n\n• Course registration is allowed only after the fee is paid.\n• MIS will be blocked for anyone who has not paid before the last date.\n• Part payments are not allowed.\n• Fee remission (B.Tech / B.Arch): submit your income certificate and check the amount on Samarth BEFORE paying. It is not reimbursed if submitted after full payment.\n• Loan or scholarship students: pay on time by NEFT/SBI challan, or pay first and give the receipt to your bank.\n• DASA/SII students: pay in INR through Samarth.\n\nPayment problems: fees@nitt.edu\nRef: NITT/AO/FEES/2026/073, dated 07/12/2026",
+    "instructions": "LAST DATE (no fine): 15 January 2027\nWho: 1st year B.Tech, B.Arch, B.Sc.B.Ed.\nWhere: Samarth portal\n\nLATE FINE\n16–31 Jan: ₹500\n1–15 Feb: ₹1,000\n16 Feb onwards: ₹2,000 for every 30 days\n\nREMEMBER\n• No fee, no course registration (MIS gets blocked)\n• Pay the full amount; no part payments\n• Want fee remission (B.Tech/B.Arch)? Submit your income certificate BEFORE paying\n• Education loan? Use the SBI or NEFT challan\n\nHelp: fees@nitt.edu",
     "created": "2026-12-13T15:36:00+05:30",
     "files": [
       {
@@ -25,7 +25,8 @@
         "url": "https://www.nitt.edu/home/academics/fees_section/"
       }
     ],
-    "hubId": "5bfc5c38-8280-42b5-8fc4-fa0f4ea00c75"
+    "hubId": "5bfc5c38-8280-42b5-8fc4-fa0f4ea00c75",
+    "summary": "LAST DATE (no fine): 15 January 2027\nWho: 1st year B.Tech, B.Arch, B.Sc.B.Ed.\nWhere: Samarth portal\n\nLATE FINE\n16–31 Jan: ₹500\n1–15 Feb: ₹1,000\n16 Feb onwards: ₹2,000 for every 30 days\n\nREMEMBER\n• No fee, no course registration (MIS gets blocked)\n• Pay the full amount; no part payments\n• Want fee remission (B.Tech/B.Arch)? Submit your income certificate BEFORE paying\n• Education loan? Use the SBI or NEFT challan\n\nHelp: fees@nitt.edu"
   },
   {
     "id": "repo-calendar-january-2027",

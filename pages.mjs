@@ -94,6 +94,14 @@ async function repoNotices() {
   }
 }
 
+// Notice text stays folded until the reader asks for it.
+function itemText(item) {
+  const body = item.summary || item.instructions;
+  if (!body) return "";
+  const text = `<p class="item-text">${escape(body)}</p>`;
+  return item.kind === "notice" ? `<details class="summary"><summary>View summary</summary>${text}</details>` : text;
+}
+
 function card(item) {
   const title = names[item.subject] || "Class notice";
   const when = item.kind === "assignment" ? "Due " + pretty(deadline(item), dueOptions) + " IST" : pretty(item.created, dateOptions);
@@ -101,7 +109,7 @@ function card(item) {
   const submission = item.kind === "assignment" ? submissionUrl(item.submission) : "";
   return `<article class="hub-item">
     <header><div class="hub-meta">${escape(title)} <span>·</span> ${escape(when)}</div><h3>${escape(item.title)}</h3></header>
-    ${item.instructions ? `<p class="item-text">${escape(item.instructions)}</p>` : ""}
+    ${itemText(item)}
     ${noticeFiles(item)}
     ${repoAttachments(item)}
     <div class="item-actions">
@@ -215,7 +223,7 @@ if (section === "syllabus") {
     const mirrors = new Map(local.filter(n => n.hubId).map(n => [n.hubId, n]));
     const items = data.items.map(item => {
       const mirror = mirrors.get(item.id);
-      return mirror?.links ? { ...item, links: mirror.links } : item;
+      return mirror ? { ...item, links: mirror.links, summary: mirror.summary } : item;
     });
     render({ ...data, items: [...items, ...local.filter(n => !n.hubId)] });
   } catch {
