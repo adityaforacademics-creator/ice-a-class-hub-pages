@@ -4,7 +4,7 @@ The [public homepage](https://ice-a-class-hub-pages.aditya-for-academics.workers
 
 ## CR access
 
-The owner uses the private setup link from the Cloudflare project once and sets a new class-hub password. CRs use their invited Gmail address and class-hub password. The owner can invite other CRs in **Manage CR access**. Never put setup URLs, passwords or student records in this repository.
+After the roll-number update is deployed, sign in with your nine-digit roll number and class-hub password. For first-time access, open your private invitation or choose **Set up password** and paste the invitation there. The owner receives a setup link in the deployment terminal and can invite other roster members by roll number in **Manage CR access**. Never put setup URLs, passwords or student records in this repository.
 
 Add the class roll numbers in **Class roster** and distribute each student's new setup link privately. Under **Timetable** choose a weekday, subject and time range, then save the timetable. Published slots also appear under Daily attendance.
 
