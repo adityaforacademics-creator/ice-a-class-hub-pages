@@ -4,6 +4,7 @@ const backend = new URL(document.querySelector("#cr-nav").href).origin;
 
 const sections = {
   overview: ["Overview"],
+  syllabus: ["Syllabus"],
   assignments: ["Assignments", "assignment"],
   notes: ["Notes", "note"],
   papers: ["Question papers", "paper"],
@@ -139,6 +140,7 @@ function overview(timetable, current, notices) {
       ${cards(notices.slice(0, 3), "No notices posted yet.")}</section>
   </div>
   <section class="library-strip"><h2>Course library</h2><div>
+    <a href="${linkTo("syllabus")}"><strong>Syllabus</strong></a>
     <a href="${linkTo("notes")}"><strong>Notes</strong></a>
     <a href="${linkTo("papers")}"><strong>Question papers</strong></a>
     <a href="${backend}/attendance"><strong>My attendance</strong></a>
@@ -194,15 +196,24 @@ function render({ items, timetable }) {
 }
 
 document.querySelector(`[data-section="${section}"]`).setAttribute("aria-current", "page");
-const stored = repoNotices();
-try {
-  const response = await fetch(backend + "/api/hub", { cache: "no-store", credentials: "omit" });
-  if (!response.ok) throw new Error("Class data unavailable");
-  const data = await response.json();
-  render({ ...data, items: [...data.items, ...await stored] });
-} catch {
-  // Notices stored in this repository stay readable when the class feed is down.
-  const notices = ["overview", "notices"].includes(section) ? await stored : [];
-  root.innerHTML = `<p class="hub-empty" role="alert">Class updates could not load. <a href="${backend}/${section === "overview" ? "" : section}">Open the live class hub</a></p>` +
-    notices.sort((a, b) => Date.parse(b.created) - Date.parse(a.created)).map(card).join("");
+if (section === "syllabus") {
+  try {
+    const {renderSyllabus} = await import("./syllabus.mjs");
+    renderSyllabus(root,(page,id)=>"?"+new URLSearchParams({section:page,subject:id}));
+  } catch {
+    root.innerHTML = `<p class="hub-empty" role="alert">The syllabus could not load. <a href="${backend}/syllabus">Open the class hub syllabus</a></p>`;
+  }
+} else {
+  const stored = repoNotices();
+  try {
+    const response = await fetch(backend + "/api/hub", { cache: "no-store", credentials: "omit" });
+    if (!response.ok) throw new Error("Class data unavailable");
+    const data = await response.json();
+    render({ ...data, items: [...data.items, ...await stored] });
+  } catch {
+    // Notices stored in this repository stay readable when the class feed is down.
+    const notices = ["overview", "notices"].includes(section) ? await stored : [];
+    root.innerHTML = `<p class="hub-empty" role="alert">Class updates could not load. <a href="${backend}/${section === "overview" ? "" : section}">Open the live class hub</a></p>` +
+      notices.sort((a, b) => Date.parse(b.created) - Date.parse(a.created)).map(card).join("");
+  }
 }
