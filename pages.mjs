@@ -86,7 +86,7 @@ function itemText(item) {
     return !url;
   }).join("\n").trim();
   return (body ? `<details class="summary"><summary>View summary</summary><p class="item-text">${escape(body)}</p></details>` : "") +
-    (links.length ? `<div class="item-actions">${links.join("")}</div>` : "");
+    (links.length ? `<div class="item-actions link-buttons">${links.join("")}</div>` : "");
 }
 
 function card(item) {
