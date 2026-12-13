@@ -58,6 +58,20 @@ function validItem(item) {
   );
 }
 
+function noticeFiles(item) {
+  if (item.kind !== "notice" || !Array.isArray(item.attachments) || !/^[a-f0-9-]{36}$/.test(item.id)) return "";
+  return item.attachments.map(file => {
+    if (!file || !/^[a-f0-9-]{36}$/.test(file.id) || !file.name) return "";
+    const url = backend + "/api/notices/" + item.id + "/" + file.id;
+    const label = file.type === "application/pdf" ? "View PDF" : "View image";
+    const name = escape(file.name);
+    return `<div class="item-actions">
+      <a href="${url}" target="_blank" rel="noopener noreferrer">${label} · ${name}</a>
+      <a href="${url}?download" download aria-label="Download ${name}">Download</a>
+    </div>`;
+  }).join("");
+}
+
 function card(item) {
   const title = names[item.subject] || "Class notice";
   const when = item.kind === "assignment" ? "Due " + pretty(deadline(item), dueOptions) + " IST" : pretty(item.created, dateOptions);
@@ -66,6 +80,7 @@ function card(item) {
   return `<article class="hub-item">
     <header><div class="hub-meta">${escape(title)} <span>·</span> ${escape(when)}</div><h3>${escape(item.title)}</h3></header>
     ${item.instructions ? `<p class="item-text">${escape(item.instructions)}</p>` : ""}
+    ${noticeFiles(item)}
     <div class="item-actions">
       ${pdf ? `<a href="${pdf}" target="_blank" rel="noopener">View PDF</a><a href="${pdf}?download" download>Download PDF</a>` : ""}
       ${submission ? `<a href="${submission}" target="_blank" rel="noopener noreferrer">Submission link</a>` : ""}
