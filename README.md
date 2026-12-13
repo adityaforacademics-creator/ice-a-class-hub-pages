@@ -1,13 +1,13 @@
 # ICE-A Class Hub
 
-Public hub for NIT Trichy ICE Section A. GitHub Pages and the Cloudflare static deployment can serve the same files. The hub reads the published class feed from the existing Sites service when someone opens a section. CRs update the timetable, notices, assignments and PDFs in the workspace. Student attendance and CR sign-in open directly on the backend origin.
+The [public homepage](https://ice-a-class-hub-pages.aditya-for-academics.workers.dev/) and GitHub Pages use the same static files. The [CR workspace](https://ice-a-class-hub.aditya-for-academics.workers.dev/cr), [student attendance](https://ice-a-class-hub.aditya-for-academics.workers.dev/attendance), class feed and attachments are served by the ICE-A Cloudflare Worker. The frontend reads the feed from the origin of the CR login link. Only that Worker supplies notices, including after a network error. Historical files remain separate.
 
-## Publish
+## CR access
 
-In GitHub, open Settings → Pages and select Deploy from a branch, main, / (root). For a Cloudflare Worker using static assets, connect this repository's main branch in the Worker's Build settings or upload the updated site files again. There is no frontend build step.
+The owner uses the private setup link from the Cloudflare project once and sets a new class-hub password. CRs use their invited Gmail address and class-hub password. The owner can invite other CRs in **Manage CR access**. Never put setup URLs, passwords or student records in this repository.
 
-## CR workspace
+Add the class roll numbers in **Class roster** and distribute each student's new setup link privately. Under **Timetable** choose a weekday, subject and time range, then save the timetable. Published slots also appear under Daily attendance.
 
-Choose **CR login**. The owner first selects **Set up or recover owner password**, verifies the registered Sites account and chooses a class-hub password. After setup the owner uses their roll number or registered Gmail address with that password. In **Manage CR access**, the owner can invite another roster member by roll number and privately share their one-time setup link. A delegate signs in with their own roll number and password.
+## Deployment
 
-Under **Timetable → Add custom slot**, select a weekday, subject and start/end time (IST), then **Save timetable**. Published slots also appear under Daily attendance.
+Serve the root of `main` as static assets. No frontend build step is needed. Check CR login, Attendance and the class feed after deployment.
