@@ -24,7 +24,8 @@
         "label": "Fee details",
         "url": "https://www.nitt.edu/home/academics/fees_section/"
       }
-    ]
+    ],
+    "hubId": "5bfc5c38-8280-42b5-8fc4-fa0f4ea00c75"
   },
   {
     "id": "repo-calendar-january-2027",
@@ -37,6 +38,7 @@
         "path": "files/notices/academic-calendar-january-2027.pdf",
         "name": "Academic calendar"
       }
-    ]
+    ],
+    "hubId": "83b590d5-440e-4ea2-b19c-59ce9cc82796"
   }
 ]

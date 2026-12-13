@@ -209,7 +209,15 @@ if (section === "syllabus") {
     const response = await fetch(backend + "/api/hub", { cache: "no-store", credentials: "omit" });
     if (!response.ok) throw new Error("Class data unavailable");
     const data = await response.json();
-    render({ ...data, items: [...data.items, ...await stored] });
+    // A notice published by the CR hub uses its live text and attachments.
+    // Keep repository copies for feed outages and preserve their reference links.
+    const local = await stored;
+    const mirrors = new Map(local.filter(n => n.hubId).map(n => [n.hubId, n]));
+    const items = data.items.map(item => {
+      const mirror = mirrors.get(item.id);
+      return mirror?.links ? { ...item, links: mirror.links } : item;
+    });
+    render({ ...data, items: [...items, ...local.filter(n => !n.hubId)] });
   } catch {
     // Notices stored in this repository stay readable when the class feed is down.
     const notices = ["overview", "notices"].includes(section) ? await stored : [];
