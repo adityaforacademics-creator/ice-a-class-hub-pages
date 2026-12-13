@@ -73,12 +73,20 @@ function noticeFiles(item) {
   }).join("");
 }
 
-// Notice text stays folded until the reader asks for it.
+// Notice text stays folded until the reader asks for it. Lines written as
+// "Label: https://..." become links that stay visible below the summary.
 function itemText(item) {
-  const body = item.summary || item.instructions;
-  if (!body) return "";
-  const text = `<p class="item-text">${escape(body)}</p>`;
-  return item.kind === "notice" ? `<details class="summary"><summary>View summary</summary>${text}</details>` : text;
+  const text = item.instructions || "";
+  if (item.kind !== "notice") return text ? `<p class="item-text">${escape(text)}</p>` : "";
+  const links = [];
+  const body = text.split(/\r?\n/).filter(line => {
+    const match = line.match(/^([^:]{1,60}):\s+(https:\/\/\S+)\s*$/);
+    const url = match && submissionUrl(match[2]);
+    if (url) links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${escape(match[1])}</a>`);
+    return !url;
+  }).join("\n").trim();
+  return (body ? `<details class="summary"><summary>View summary</summary><p class="item-text">${escape(body)}</p></details>` : "") +
+    (links.length ? `<div class="item-actions">${links.join("")}</div>` : "");
 }
 
 function card(item) {
