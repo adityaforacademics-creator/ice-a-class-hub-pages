@@ -12,4 +12,4 @@ The installable PWA lives at [ICE-A Class Hub](https://ice-a-class-hub.nit-trich
 
 ## Deployment
 
-Serve the root of `main` as static assets. No frontend build step is needed. Check CR login, Attendance, the class feed and the install banner link after deployment. The banner links to the app's install instructions; the homepage itself does not cache private data or host the service worker.
+Serve the root of `main` as static assets. No frontend build step is needed. Check CR login, Attendance, the class feed and the Install button after deployment. The Install button in the header opens the app's install prompt; the homepage itself does not cache private data or host the service worker.
