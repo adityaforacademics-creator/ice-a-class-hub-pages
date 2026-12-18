@@ -8,7 +8,7 @@ After the roll-number update is deployed, sign in with your nine-digit roll numb
 
 Add the class roll numbers in **Class roster** and distribute each student's new setup link privately. Under **Timetable** choose a weekday, subject and time range, then save the timetable. Published slots also appear under Daily attendance.
 
-The installable PWA lives at [ICE-A Class Hub](https://ice-a-class-hub.aditya-for-academics.workers.dev/) (Android Chrome/Edge/Samsung Internet and iOS Safari 16.4+). Install instructions are in [docs/PWA.md](https://github.com/adityaforacademics-creator/ice-a-class-hub/blob/main/docs/PWA.md) in the backend repository.
+The installable PWA lives at [ICE-A Class Hub](https://ice-a-class-hub.nit-trichy.workers.dev/) (Android Chrome/Edge/Samsung Internet and iOS Safari 16.4+). Install instructions are in [docs/PWA.md](https://github.com/adityaforacademics-creator/ice-a-class-hub/blob/main/docs/PWA.md) in the backend repository.
 
 ## Deployment
 
