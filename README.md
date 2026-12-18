@@ -1,6 +1,6 @@
 # ICE-A Class Hub
 
-The [public homepage](https://ice-a-class-hub-pages.aditya-for-academics.workers.dev/) and GitHub Pages use the same static files. The [CR workspace](https://ice-a-class-hub.aditya-for-academics.workers.dev/cr), [student attendance](https://ice-a-class-hub.aditya-for-academics.workers.dev/attendance), class feed and attachments are served by the ICE-A Cloudflare Worker. The frontend reads the feed from the origin of the CR login link. Only that Worker supplies notices, including after a network error. Historical files remain separate.
+The [public homepage](https://ice-a-class-hub-pages.nit-trichy.workers.dev/) and GitHub Pages use the same static files. The [CR workspace](https://ice-a-class-hub.nit-trichy.workers.dev/cr), [student attendance](https://ice-a-class-hub.nit-trichy.workers.dev/attendance), class feed and attachments are served by the ICE-A Cloudflare Worker. The frontend reads the feed from the origin of the CR login link. Only that Worker supplies notices, including after a network error. Historical files remain separate.
 
 ## CR access
 
